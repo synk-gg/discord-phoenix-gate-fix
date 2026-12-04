@@ -17,17 +17,20 @@ esta guía lo resuelve. No es un mod del cliente ni un parche manual del `.exe`:
 
 ## Qué hace
 
+- Si falta, instala Discord Phoenix desde el build que Sunbird soporta (`0.1.0.2498`), verificando tamaño y SHA-256.
+- Si ya está, lo detecta y lo usa tal cual.
 - Instala el launcher oficial de Sunbird y deja `phoenix.dll` listo.
 - Arranca Discord Phoenix con el loader inyectado, que abre el *access gate*.
 - Verifica el CRC32 del launcher contra `assets.sunbird.tools/version.json` antes de ejecutarlo.
-- No pide tu token, no toca tu cuenta y no modifica los archivos de Discord.
+- No pide tu token, no toca tu cuenta y no modifica los archivos de Discord más allá de instalar el cliente si falta.
 
 ## Requisitos
 
 - Windows 10 u 11, x86-64.
-- Discord Phoenix instalado en `%LOCALAPPDATA%\DiscordPhoenix\app`.
 - PowerShell 5.1 o superior (viene con Windows).
-- Conexión a internet la primera vez (el loader se descarga solo).
+- Conexión a internet la primera vez.
+- Si Discord Phoenix falta: unos 1.6 GB libres en `%TEMP%` durante la instalación y unos 700 MB en disco para el cliente.
+- `tar.exe`, que viene con Windows 10 y 11.
 
 ## Instalación
 
@@ -42,15 +45,18 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 O en una sola línea, sin descargar nada a mano:
 
 ```powershell
-irm https://raw.githubusercontent.com/<tu-usuario>/<tu-repo>/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/synk-gg/discord-phoenix-gate-fix/main/install.ps1 | iex
 ```
 
 El script:
 
-1. Lee `version.json` y obtiene el CRC32 esperado del launcher.
-2. Descarga `sunbird-windows-x86_64.exe` desde el último release oficial.
-3. Compara el CRC32; si no coincide, aborta.
-4. Ejecuta el launcher, que instala Sunbird y abre Discord Phoenix con el loader.
+1. Busca `%LOCALAPPDATA%\DiscordPhoenix\app`. Si no hay cliente, lee `update.sunbird.tools/discord.json`, baja el build que Sunbird soporta, verifica tamaño y SHA-256, lo descomprime con brotli y lo instala en esa carpeta.
+2. Lee `assets.sunbird.tools/version.json` y obtiene el CRC32 esperado del launcher.
+3. Descarga `sunbird-windows-x86_64.exe` desde el último release oficial.
+4. Compara el CRC32; si no coincide, aborta.
+5. Ejecuta el launcher, que instala Sunbird y abre Discord Phoenix con el loader.
+
+Si Discord Phoenix ya está instalado, se salta el paso 1 y solo hace el bypass.
 
 ### Opción B: manual
 
@@ -100,8 +106,8 @@ Todo ocurre en el proceso local. El loader no manda credenciales a ningún lado 
 **Sigue apareciendo la pantalla.**
 Estás abriendo el acceso directo de Discord Phoenix. Cerrá Discord y abrí `Sunbird`.
 
-**"Discord Phoenix is not installed in ...\DiscordPhoenix\app".**
-Falta el cliente nuevo. Instalalo primero y volvé a abrir Sunbird.
+**La instalación de Discord Phoenix falla.**
+Revisá el espacio libre en `%TEMP%` (1.6 GB) y que `tar.exe` exista. Si el SHA-256 no coincide, el paquete cambió: volvé a correr el script, que lee el pin actual de `discord.json`.
 
 **El antivirus bloquea el launcher.**
 Es un ejecutable sin firma. Agregá una exclusión para `%LOCALAPPDATA%\Sunbird` y volvé a intentar.
