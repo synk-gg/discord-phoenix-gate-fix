@@ -1,132 +1,132 @@
-# Discord Phoenix sin bloqueo de acceso
+# Discord Phoenix without the access gate
 
-**Quita la pantalla "This app isn't available for your account" de Discord Phoenix en Windows usando Sunbird.**
+**Removes the "This app isn't available for your account" screen from Discord Phoenix on Windows using Sunbird.**
 
-[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white)](#requisitos)
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](#instalacion)
-[![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white)](#requirements)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](#installation)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Si instalaste el cliente nuevo de Discord (Discord Phoenix, `0.1.0.x`) y al iniciar sesión te aparece:
+If you installed Discord's new client (Discord Phoenix, `0.1.0.x`) and get this when you sign in:
 
 > This app isn't available for your account
 > This client is only available for select users. Log out to use another account.
 
-esta guía lo resuelve. No es un mod del cliente ni un parche manual del `.exe`: se usa **Sunbird**, el loader que ya trae el bypass del *access gate* de Discord Phoenix, y un script que lo instala y verifica en un paso.
+this fixes it. It isn't a client mod or a manual `.exe` patch: it uses **Sunbird**, the loader that already ships the Discord Phoenix access gate bypass, plus a script that installs and verifies it in one step.
 
 ---
 
-## Qué hace
+## What it does
 
-- Si falta, instala Discord Phoenix desde el build que Sunbird soporta (`0.1.0.2498`), verificando tamaño y SHA-256.
-- Si ya está, lo detecta y lo usa tal cual.
-- Instala el launcher oficial de Sunbird y deja `phoenix.dll` listo.
-- Arranca Discord Phoenix con el loader inyectado, que abre el *access gate*.
-- Verifica el CRC32 del launcher contra `assets.sunbird.tools/version.json` antes de ejecutarlo.
-- No pide tu token, no toca tu cuenta y no modifica los archivos de Discord más allá de instalar el cliente si falta.
+- Installs Discord Phoenix from the build Sunbird supports (`0.1.0.2498`) if it's missing, checking size and SHA-256.
+- Detects and uses the existing client if it's already installed.
+- Installs the official Sunbird launcher and sets up `phoenix.dll`.
+- Starts Discord Phoenix with the injected loader, which opens the access gate.
+- Verifies the launcher's CRC32 against `assets.sunbird.tools/version.json` before running it.
+- Never asks for your token, doesn't touch your account, and doesn't modify Discord's files beyond installing the client if it's missing.
 
-## Requisitos
+## Requirements
 
-- Windows 10 u 11, x86-64.
-- PowerShell 5.1 o superior (viene con Windows).
-- Conexión a internet la primera vez.
-- Si Discord Phoenix falta: unos 1.6 GB libres en `%TEMP%` durante la instalación y unos 700 MB en disco para el cliente.
-- `tar.exe`, que viene con Windows 10 y 11.
+- Windows 10 or 11, x86-64.
+- PowerShell 5.1 or newer (ships with Windows).
+- Internet on the first run.
+- If Discord Phoenix is missing: about 1.6 GB free in `%TEMP%` during the install and about 700 MB on disk for the client.
+- `tar.exe`, included with Windows 10 and 11.
 
-## Instalación
+## Installation
 
-### Opción A: script (recomendada)
+### Option A: script (recommended)
 
-Descargá `install.ps1` de este repo y ejecutalo:
+Download `install.ps1` from this repo and run it:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-O en una sola línea, sin descargar nada a mano:
+Or in one line, without downloading anything by hand:
 
 ```powershell
 irm https://raw.githubusercontent.com/synk-gg/discord-phoenix-gate-fix/main/install.ps1 | iex
 ```
 
-El script:
+The script:
 
-1. Busca `%LOCALAPPDATA%\DiscordPhoenix\app`. Si no hay cliente, lee `update.sunbird.tools/discord.json`, baja el build que Sunbird soporta, verifica tamaño y SHA-256, lo descomprime con brotli y lo instala en esa carpeta.
-2. Lee `assets.sunbird.tools/version.json` y obtiene el CRC32 esperado del launcher.
-3. Descarga `sunbird-windows-x86_64.exe` desde el último release oficial.
-4. Compara el CRC32; si no coincide, aborta.
-5. Ejecuta el launcher, que instala Sunbird y abre Discord Phoenix con el loader.
+1. Looks for `%LOCALAPPDATA%\DiscordPhoenix\app`. If no client is there, it reads `update.sunbird.tools/discord.json`, downloads the build Sunbird supports, checks its size and SHA-256, decompresses it with brotli, and installs it into that folder.
+2. Reads `assets.sunbird.tools/version.json` and gets the launcher's expected CRC32.
+3. Downloads `sunbird-windows-x86_64.exe` from the latest official release.
+4. Compares the CRC32; aborts on a mismatch.
+5. Runs the launcher, which installs Sunbird and starts Discord Phoenix with the loader.
 
-Si Discord Phoenix ya está instalado, se salta el paso 1 y solo hace el bypass.
+If Discord Phoenix is already installed, it skips step 1 and only does the bypass.
 
-### Opción B: manual
+### Option B: manual
 
-1. Descargá `sunbird-windows-x86_64.exe` desde [el último release](https://github.com/sunbird-tools/sunbird/releases/latest).
-2. Verificá el CRC32 contra `launcher_crcs` en <https://assets.sunbird.tools/version.json>.
-3. Ejecutalo. Instala Sunbird en `%LOCALAPPDATA%\Sunbird` y arranca Discord.
+1. Download `sunbird-windows-x86_64.exe` from [the latest release](https://github.com/sunbird-tools/sunbird/releases/latest).
+2. Check the CRC32 against `launcher_crcs` in <https://assets.sunbird.tools/version.json>.
+3. Run it. It installs Sunbird in `%LOCALAPPDATA%\Sunbird` and starts Discord.
 
-## Uso diario
+## Daily use
 
-Abrí Discord **desde el acceso directo de Sunbird**, no desde el de Discord Phoenix.
+Open Discord **from Sunbird's shortcut**, not from Discord Phoenix's.
 
-- Acceso directo en el menú Inicio: `Sunbird`
-- O directamente: `%LOCALAPPDATA%\Sunbird\sunbird.exe`
+- Start Menu shortcut: `Sunbird`
+- Or directly: `%LOCALAPPDATA%\Sunbird\sunbird.exe`
 
-Si abrís `Discord Phoenix` por su cuenta, el loader no se inyecta y la pantalla vuelve.
+If you open `Discord Phoenix` on its own, the loader isn't injected and the screen comes back.
 
-## Verificar que funcionó
+## Verify it worked
 
-El cliente tiene que abrir directo en tu lista de amigos, sin el cartel. En la barra de título aparece el nombre del canal o `Amigos - Discord`.
+The client should open straight to your friends list, without the banner. The title bar shows the channel name or `Friends - Discord`.
 
-Si querés confirmar por dentro, el loader escribe en stderr del proceso. Abriendo `sunbird.exe` desde una consola aparece:
+To confirm from the inside, the loader writes to the process's stderr. Opening `sunbird.exe` from a console shows:
 
 ```
 [phoenix INFO] access gate: open
 ```
 
-## Desinstalar
+## Uninstall
 
 ```powershell
 & "$env:LOCALAPPDATA\Sunbird\sunbird.exe" --uninstall
 ```
 
-Eso borra los accesos directos, la entrada de inicio automático y `%LOCALAPPDATA%\Sunbird`. No toca Discord ni tu sesión.
+That removes the shortcuts, the auto-start entry, and `%LOCALAPPDATA%\Sunbird`. It doesn't touch Discord or your session.
 
-## Cómo funciona
+## How it works
 
-Discord Phoenix decide si muestra la pantalla con `client_access::ClientAccessGate`. Sunbird inyecta `phoenix.dll` al arrancar el proceso y, antes de que Discord ejecute su propio código, reescribe la lectura del gate:
+Discord Phoenix decides whether to show the screen with `client_access::ClientAccessGate`. Sunbird injects `phoenix.dll` when the process starts and, before Discord runs its own code, rewrites the gate read:
 
-- `open_access_gate` en `crates/runtime-desktop/src/lib.rs` escribe `mov al, 2; ret` (x86-64) o `NO_GATE` (arm64), que significa "sin gate".
-- El locator vive en `crates/sigs/src/locate.rs` y se ancla al literal `desktop_access_gate_blocked`.
-- En arm64 también desactiva `client_access::enforced` para que lleguen las notificaciones.
+- `open_access_gate` in `crates/runtime-desktop/src/lib.rs` writes `mov al, 2; ret` (x86-64) or `NO_GATE` (arm64), which means "no gate".
+- The locator lives in `crates/sigs/src/locate.rs` and is anchored to the `desktop_access_gate_blocked` literal.
+- On arm64 it also disables `client_access::enforced` so notifications arrive.
 
-Todo ocurre en el proceso local. El loader no manda credenciales a ningún lado y la sesión la sigue manejando Discord.
+Everything happens in the local process. The loader doesn't send credentials anywhere, and Discord still handles your session.
 
-## Solución de problemas
+## Troubleshooting
 
-**Sigue apareciendo la pantalla.**
-Estás abriendo el acceso directo de Discord Phoenix. Cerrá Discord y abrí `Sunbird`.
+**The screen still appears.**
+You're opening Discord Phoenix's shortcut. Close Discord and open `Sunbird`.
 
-**La instalación de Discord Phoenix falla.**
-Revisá el espacio libre en `%TEMP%` (1.6 GB) y que `tar.exe` exista. Si el SHA-256 no coincide, el paquete cambió: volvé a correr el script, que lee el pin actual de `discord.json`.
+**The Discord Phoenix install fails.**
+Check free space in `%TEMP%` (1.6 GB) and that `tar.exe` exists. If the SHA-256 doesn't match, the package changed: run the script again, since it reads the current pin from `discord.json`.
 
-**El antivirus bloquea el launcher.**
-Es un ejecutable sin firma. Agregá una exclusión para `%LOCALAPPDATA%\Sunbird` y volvé a intentar.
+**Antivirus blocks the launcher.**
+It's an unsigned executable. Add an exclusion for `%LOCALAPPDATA%\Sunbird` and try again.
 
-**Discord se actualizó y volvió el cartel.**
-El loader se actualiza solo en cada arranque. Abrí Sunbird de nuevo.
+**Discord updated and the banner came back.**
+The loader updates itself on every start. Open Sunbird again.
 
-**Quiero volver atrás.**
-Corré el comando de desinstalación de arriba.
+**I want to revert.**
+Run the uninstall command above.
 
-## Aviso
+## Disclaimer
 
-Este repo no es de Discord ni de Sunbird. Es una guía de instalación del loader de Sunbird, que es software de terceros. Saltarse el *access gate* puede ir contra los Términos de Servicio de Discord y el acceso anticipado puede cambiar o cerrarse en cualquier momento. Usalo bajo tu responsabilidad y solo en tu propia cuenta.
+This repo isn't affiliated with Discord or Sunbird. It's an installation guide for Sunbird's loader, which is third-party software. Bypassing the access gate may violate Discord's Terms of Service, and early access may change or close at any time. Use it at your own risk and only on your own account.
 
-## Créditos
+## Credits
 
-- [Sunbird](https://sunbird.tools) y su código en [sunbird-tools/sunbird](https://github.com/sunbird-tools/sunbird): el loader y el bypass del gate.
-- Discord, por el cliente.
+- [Sunbird](https://sunbird.tools) and its code at [sunbird-tools/sunbird](https://github.com/sunbird-tools/sunbird): the loader and the gate bypass.
+- Discord, for the client.
 
-## Licencia
+## License
 
-Los scripts de este repo son MIT. Sunbird y Discord mantienen sus propias licencias.
+The scripts in this repo are MIT. Sunbird and Discord keep their own licenses.
